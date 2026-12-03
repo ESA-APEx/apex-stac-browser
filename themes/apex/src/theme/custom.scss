@@ -16,3 +16,51 @@
 
 
 
+:root {
+  --darkblue: #003247;
+  --lightblue: #00619e;
+  --green: #008e7a;
+  --lightgreen: #00ae9d;
+  --yellow: #fbab18;
+  --orange: #f47920;
+  --body-bg: #043346;
+  --white: #fff;
+  --black: #000;
+  --light: #e7e7e7;
+  --greylight: #f3f7f8;
+  --stroke: #dcdcdc;
+  --underline: #ccd6da;
+  --darkblue-rgb: 0, 50, 71;
+  --lightblue-rgb: 0, 97, 158;
+  --green-rgb: 0, 142, 122;
+  --lightgreen-rgb: 0, 174, 157;
+  --yellow-rgb: 251, 171, 24;
+  --orange-rgb: 244, 121, 32;
+  --light-rgb: 231, 231, 231;
+  --text-4xl: 3.1875rem;
+  --text-3xl: 2.375rem;
+  --text-2xl: 1.75rem;
+  --text-xl: 1.5rem;
+  --text-lg: 1.25rem;
+  --text-base: 1rem;
+  --text-sm: 0.875rem;
+  --text-xs: 0.75rem;
+  --font-family: 'ESANotes', Arial, sans-serif;
+  --bs-body-line-height: 1.25;
+}
+
+@font-face {
+  font-display: swap;
+  font-family: "ESANotes";
+  font-style: normal;
+  font-weight: 400;
+  src: url("@/theme/assets/fonts/NotesEsaReg.otf");
+}
+
+@font-face {
+  font-display: swap;
+  font-family: "ESANotes";
+  font-style: normal;
+  font-weight: 800;
+  src: url("@/theme/assets/fonts/NotesEsaBol.otf");
+}

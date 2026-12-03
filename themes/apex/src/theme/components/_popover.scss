@@ -1,18 +1,47 @@
-.popover {
+#stac-browser .popover,
+.modal-content,
+#stac-browser-auth-modal .card {
+  --bs-body-bg: #fff;
+  --bs-body-bg-rgb: 255, 255, 255;
+  --bs-body-color: #003247;
+  --bs-body-color-rgb: 0, 50, 71;
+  --bs-secondary-color: #526a75;
+  --bs-link-color: #006f60;
+  --bs-link-color-rgb: 0, 111, 96;
+  --bs-link-hover-color: #005e52;
+  --bs-link-hover-color-rgb: 0, 94, 82;
+  --bs-border-color: #ccd6da;
+  background-color: var(--bs-body-bg);
+  color: var(--bs-body-color);
   font-family: var(--font-family);
+}
 
-  .popover-header .popover-header.h3, .popover-body, h1, h2, h3, h4, h5, h6 {
-    color: var(--black) !important;
+#stac-browser .popover {
+  --bs-popover-bg: #fff;
+  --bs-popover-header-bg: #f3f7f8;
+  --bs-popover-header-color: #003247;
+  --bs-popover-body-color: #003247;
+  --bs-popover-border-color: #ccd6da;
+  box-shadow: 0 0.5rem 1.5rem rgba(0, 0, 0, 0.2);
+
+  .popover-header, .popover-body, h1, h2, h3, h4, h5, h6 {
+    color: var(--darkblue);
   }
-
   .popover-body {
-    .input-group .btn {
-      padding: 0.25rem 0.5rem !important;
-    }
-
     .row {
       margin: 0.5rem 0;
     }
+  }
+}
 
+.modal-content, #stac-browser-auth-modal .card {
+  h1, h2, h3, h4, h5, h6 {
+    color: var(--darkblue);
+  }
+
+  .form-control, .form-select {
+    color: var(--darkblue);
+    background-color: var(--white);
+    border-color: #aebfc5;
   }
 }

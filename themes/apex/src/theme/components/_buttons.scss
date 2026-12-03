@@ -1,4 +1,4 @@
-.btn-primary {
+:is(.c-header__bottom, .c-footer, .c-sidebar) .btn-primary {
   padding: 1rem 1.85rem;
   border: none;
   border-radius: 100rem;
@@ -14,7 +14,7 @@
   }
 }
 
-.btn-secondary {
+:is(.c-header__bottom, .c-footer, .c-sidebar) .btn-secondary {
   padding: 1rem 1.85rem;
   border: 1px solid rgba(255, 255, 255, 0.2);
   border-radius: 100rem;
@@ -32,7 +32,7 @@
   }
 }
 
-.btn-white {
+:is(.c-header__bottom, .c-footer, .c-sidebar) .btn-white {
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -70,7 +70,7 @@
   }
 }
 
-.btn-link {
+:is(.c-header__bottom, .c-footer, .c-sidebar) .btn-link {
   padding: 0;
 
   color: var(--white);

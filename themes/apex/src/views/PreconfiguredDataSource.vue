@@ -2,8 +2,8 @@
   <main class="select-data-source">
     <b-form-group v-if="catalogues.length > 0" class="stac-index">
       <b-list-group>
-        <template v-for="catalog in catalogues">
-          <b-list-group-item button v-if="show(catalog)" :key="catalog.id" :active="url === catalog.url" @click="open(catalog.url)">
+        <template v-for="catalog in catalogues" :key="catalog.id">
+          <b-list-group-item button v-if="show(catalog)" :active="url === catalog.url" @click="open(catalog.url)">
             <div class="d-flex justify-content-between align-items-baseline mb-1">
               <strong>{{ catalog.title }}</strong>
               <b-badge v-if="catalog.isApi" variant="danger">{{ $t('index.api') }}</b-badge>
@@ -18,20 +18,14 @@
 </template>
 
 <script>
-import { BForm, BFormGroup, BFormInput, BListGroup, BListGroupItem } from 'bootstrap-vue';
 import { mapGetters } from "vuex";
+import { defineComponent } from 'vue';
 import Description from '../components/Description.vue';
 import Utils from '../utils';
-import axios from "axios";
 
-export default {
+export default defineComponent({
   name: "PreconfiguredDataSource",
   components: {
-    BForm,
-    BFormGroup,
-    BFormInput,
-    BListGroup,
-    BListGroupItem,
     Description
   },
   props: {
@@ -46,29 +40,9 @@ export default {
     };
   },
   computed: {
-    ...mapGetters(['toBrowserPath']),
-    valid() {
-      return !this.error;
-    },
-    error() {
-      if (!this.url) {
-        return null;
-      }
-      try {
-        let url = new URL(this.url);
-        if (!url.protocol) {
-          return this.$t('index.urlMissingProtocol');
-        }
-        else if (!url.host) {
-          return this.$t('index.urlMissingHost');
-        }
-        return null;
-      } catch (errot) {
-        return this.$t('index.urlInvalid');
-      }
-    }
+    ...mapGetters(['toBrowserPath'])
   },
-  async created() {
+  created() {
     // Reset loaded STAC catalog
     this.$store.commit('resetCatalog', true);
   },
@@ -83,9 +57,6 @@ export default {
 
       return Utils.search(this.url, [catalog.title, catalog.url]);
     },
-    setUrl(url) {
-      this.url = url;
-    },
     open(url) {
       this.url = url;
       this.go();
@@ -94,7 +65,7 @@ export default {
       this.$router.push(this.toBrowserPath(this.url));
     }
   }
-};
+});
 </script>
 
 <style lang="scss">

@@ -1,3 +1,51 @@
 @import "components/browser";
 @import "components/header";
 @import "components/page";
+:root {
+  --apex-background-color: #f3f7f8;
+  --apex-foreground-color: #003247;
+  --apex-primary-background-color: #003247;
+  --apex-primary-foreground-color: #fff;
+  --apex-secondary-background-color: #00ae9d;
+  --apex-secondary-foreground-color: #fff;
+  --apex-disabled-background-color: #d3d3d3;
+  --apex-disabled-foreground-color: #a9a9a9;
+  --apex-border-color: #d3d3d3;
+  --apex-card-background-color: color-mix(in srgb, var(--apex-background-color) 10%, white);
+  --apex-primary-hover-color: color-mix(in srgb, var(--apex-primary-background-color) 90%, black);
+  --apex-secondary-hover-color: color-mix(in srgb, var(--apex-secondary-background-color) 90%, black);
+  --text-4xl: 3.1875rem;
+  --text-3xl: 2.375rem;
+  --text-2xl: 1.75rem;
+  --text-xl: 1.5rem;
+  --text-lg: 1.25rem;
+  --text-base: 1rem;
+  --text-sm: 0.875rem;
+  --text-xs: 0.75rem;
+  --font-family: 'ESANotes', Arial, sans-serif;
+}
+
+@font-face {
+  font-display: swap;
+  font-family: "ESANotes";
+  font-style: normal;
+  font-weight: 400;
+  src: url("@/theme/assets/fonts/NotesEsaReg.otf");
+}
+
+@font-face {
+  font-display: swap;
+  font-family: "ESANotes";
+  font-style: normal;
+  font-weight: 800;
+  src: url("@/theme/assets/fonts/NotesEsaBol.otf");
+}
+
+body {
+  background-color: var(--apex-background-color);
+  color: var(--apex-foreground-color);
+}
+
+#stac-browser > header {
+  background-color: var(--apex-background-color);
+}

@@ -267,7 +267,7 @@
 			return false;
 		}
 
-		var root = document.querySelector('#stac-browser');
+		var root = document.querySelector('#project-navigation');
 		if (!root) {
 			return false;
 		}

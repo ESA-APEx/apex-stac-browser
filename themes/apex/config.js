@@ -1,7 +1,9 @@
-module.exports = {
+export default {
   catalogUrl: null,
-  catalogTitle: "STAC Browser",
+  catalogTitle: "",
   catalogImage: null,
+  catalogTitleAfterImage: null,
+  enforcedColorMode: "light",
   supportedCatalogues: [
     {
       id: 1,
@@ -69,15 +71,23 @@ module.exports = {
   displayGeoTiffByDefault: false,
   displayPreview: true,
   displayOverview: true,
+  displayPreviewsForChildren: true,
+  displayOverviewsForChildren: false,
+  maxDisplayPixels: null,
   buildTileUrlTemplate: null,
   getMapSourceOptions: null,
+  getStacLayerOptions: null,
   pathPrefix: "/",
   historyMode: "history",
   cardViewMode: "cards",
-  cardViewSort: "asc",
+  omitTimeForMidnight: false,
+  showFavorites: true,
+  defaultCollectionSort: "title",
+  defaultItemSort: null,
   showKeywordsInItemCards: false,
   showKeywordsInCatalogCards: false,
   showThumbnailsAsAssets: false,
+  preferredAssets: true,
   searchResultsPerPage: null,
   itemsPerPage: 12,
   collectionsPerPage: null,
@@ -88,6 +98,10 @@ module.exports = {
   requestQueryParameters: {},
   socialSharing: [],
   preprocessSTAC: null,
+  transactions: "auto",
+  transactionsRequireLogin: true,
+  transactionsRequirePreflight: true,
+  footerLinks: null,
   authConfig: {
     type: "openIdConnect",
     openIdConnectUrl:

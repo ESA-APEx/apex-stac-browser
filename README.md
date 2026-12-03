@@ -11,7 +11,6 @@ The build and local-development workflows require:
 
 - Git
 - Docker, with the daemon running
-- `curl` (used when no STAC Browser version is supplied)
 - Node.js and the package manager required by the checked-out upstream STAC Browser version for local development
 
 ## Repository layout
@@ -20,8 +19,8 @@ Each directory under `themes/` is an overlay for the upstream repository. Its fi
 the upstream STAC Browser checkout. For example, `themes/apex/src/theme/custom.scss` replaces
 `src/theme/custom.scss` in the upstream project during a build.
 
-The `themes/<theme>/version.txt` file records the upstream version the theme was last developed against. Use that tag
-when building or checking out the upstream source so that the files and configuration match.
+The `themes/<theme>/version.txt` file records the theme version used for its published image tag. The upstream
+STAC Browser version is separate: each theme's build workflow passes `base_version` to the shared workflow.
 
 ### Why versioning matters
 
@@ -30,19 +29,19 @@ releases can rename or remove files, alter configuration options, and change com
 against one version but building against another can therefore cause customisations to be skipped, the application to
 fail to build, or the browser to behave differently from local testing.
 
-Treat `themes/<theme>/version.txt` as the theme's compatibility version: use it for local development and production
-builds, and change it only after testing the theme against the new upstream tag.
+Use the theme workflow's `base_version` for local development and compatibility testing. Update that input when
+upgrading the upstream release; manage the theme's `version.txt` independently when releasing the theme.
 
 ## Local development
 
 Develop themes in a local checkout of the original STAC Browser repository. This gives access to its development server,
 dependencies, and the complete source tree; this repository should contain only files that differ from upstream.
 
-1. Choose a theme and read the `base_version` from `build_<theme>.yaml`; for example, the `apex` theme currently uses `v4.0.0`.
+1. Choose a theme and read `base_version` in its build workflow; both included themes target `v5.2.1`.
 2. Clone the upstream repository at that exact tag:
 
   ```bash
-  git clone --branch v4.0.0 --depth 1 https://github.com/radiantearth/stac-browser.git stac-browser
+  git clone --branch v5.2.1 --depth 1 https://github.com/radiantearth/stac-browser.git stac-browser
   cd stac-browser
   ```
 
@@ -61,14 +60,34 @@ dependencies, and the complete source tree; this repository should contain only 
   `git diff` before committing.
 
 When updating to a newer upstream STAC Browser release, repeat the workflow against the new tag, resolve any changes
-needed by the theme, update `themes/<theme>/version.txt`, and build with that version to verify the overlay.
+needed by the theme, update its workflow's `base_version`, and build with that version to verify the overlay.
+The v5 themes replace the root `index.html` and mount the Vue application inside `#stac-browser-app`, keeping
+the APEx headers and footer outside the Vue mount. The APEx theme also overlays the upstream router to provide its
+preconfigured catalogue list; keep it in sync with upstream routing changes. Both themes default to light mode,
+because their branding uses a single colour palette; `enforcedColorMode` may be overridden in the STAC Browser
+configuration.
+
+The project theme loads its project branding from `APEX_CONFIG.brandUrl` (or the default APEx branding URL). It
+provides fallback colours while the branding loads or if the request fails. Browser controls and metadata surfaces use
+the branding colour variables; the browser header is white with buttons using the project's primary colours.
+
+To smoke-test both themes after building each overlay in a separate upstream checkout, run:
+
+```bash
+node tests/theme-smoke.cjs /path/to/built-apex-checkout /path/to/built-project-checkout
+```
+
+The check uses Playwright from the first checkout's installed dependencies and a locally installed Chromium browser.
+Set `CHROMIUM_PATH` to an executable if the Playwright-managed browser is unavailable.
+For detailed upgrade, isolated build, and visual-review instructions, see the
+[theme development guide](docs/theme-development.md).
 
 ## Creating a new theme
 
 1. Create a directory under `themes/`, for example `themes/my-theme/`.
 2. Add only files that differ from upstream, preserving their upstream paths.
-3. Add `themes/my-theme/version.txt` containing the upstream STAC Browser tag the theme targets.
-4. Use the local-development workflow above to develop and test the theme.
+3. Add `themes/my-theme/version.txt` containing the theme's release version.
+4. Set an upstream `base_version` in the theme's build workflow and use it to develop and test the theme.
 
 ### Setting up a build pipeline
 
@@ -95,12 +114,12 @@ sh scripts/build.sh <THEME> <VERSION>
 | Parameter | Description |
 |-----------|-------------|
 | THEME | Name of the theme directory under `themes/`, for example `apex`. |
-| VERSION | Optional upstream STAC Browser Git tag. Omit it to use the latest upstream tag. Prefer the version recorded in the theme's `version.txt` for reproducible builds. |
+| VERSION | Optional upstream STAC Browser Git tag. If omitted, the script fetches the latest upstream tag; specify the tested `base_version` for a reproducible build. |
 
-For example, build the APEx theme against its recorded upstream version:
+For example, build the APEx theme against its current upstream base version:
 
 ```bash
-sh scripts/build.sh apex 4.1.5
+sh scripts/build.sh apex v5.2.1
 ```
 
 The image is tagged as `apex-<THEME>-stac-browser`; the preceding command produces

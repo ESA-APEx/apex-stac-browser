@@ -6,16 +6,19 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="description" id="meta-description" content="">
     <meta name="og:type" content="website">
-    <meta name="og:url" id="og-url" content="<%= htmlWebpackPlugin.options.url %>">
-    <meta property="og:title" id="og-title" content="<%= htmlWebpackPlugin.options.title %>"/>
+    <meta name="og:url" id="og-url" content="<%- catalogUrl %>">
+    <meta property="og:title" id="og-title" content="<%- catalogTitle %>"/>
     <meta name="og:description" id="og-description" content="">
     <meta name="og:locale" id="og-locale" content="en">
-    <meta name="og:site_name" content="<%= htmlWebpackPlugin.options.title %>">
-    <script src="/apex-config.js" ></script>
-    <script src="/apex-brand-loader.js" defer></script>
-    <script src="/apex-nav-loader.js" defer></script>
-    <!-- <script defer="defer" src="/config.js"></script> -->
-    <title><%= htmlWebpackPlugin.options.title %></title>
+    <meta name="og:site_name" content="<%- catalogTitle %>">
+    <!--RC
+    <base href="<%- pathPrefix %>" id="stac-browser-base">
+    <script defer="defer" src="./runtime-config.js"></script>
+    RC-->
+    <script src="./apex-config.js"></script>
+    <script src="./apex-brand-loader.js" defer></script>
+    <script src="./apex-nav-loader.js" defer></script>
+    <title><%- catalogTitle %></title>
   </head>
   <body>
     <noscript>
@@ -27,6 +30,8 @@
         <img src="/assets/img/logos/logo-esa.svg" alt="esa-logo">
       </div>
     </header>
-    <div id="stac-browser"></div>
+    <div id="project-navigation" class="container"></div>
+    <div id="stac-browser-app"></div>
+    <script type="module" src="/src/main.js"></script>
   </body>
 </html>
