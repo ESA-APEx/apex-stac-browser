@@ -32,7 +32,9 @@ env:
 
 jobs:
   build:
-    runs-on: ubuntu-latest
+    # Pinned: pushes from ubuntu-26.04 (ubuntu-latest since late 2026) fail at the OTC
+    # registry with "Authenticate Error", even without attestations. ubuntu-24.04 last pushed successfully.
+    runs-on: ubuntu-24.04
     steps:
       - name: Check out the current repository
         uses: actions/checkout@v3
