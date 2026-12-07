@@ -1,4 +1,8 @@
 #stac-browser {
+  // Upstream 5.x widens #stac-browser to 100% (75vw on xxxl). Match the ESA
+  // header and portal navigation (see _header.scss) instead.
+  max-width: 1320px;
+
   h1, h2, h3, h4, h5, h6 {
     color: var(--apex-foreground-color);
   }
@@ -12,7 +16,7 @@
   }
 
   > header .site {
-    --sb-header-background: #fff;
+    --sb-header-background: var(--apex-background-color);
     --sb-header-color: var(--apex-foreground-color);
     --sb-header-hover-color: var(--apex-foreground-color);
 

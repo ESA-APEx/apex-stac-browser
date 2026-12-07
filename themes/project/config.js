@@ -48,7 +48,9 @@ export default {
   cardViewMode: "cards",
   omitTimeForMidnight: false,
   showFavorites: true,
-  defaultCollectionSort: "title",
+  // Not "title": project catalogues advertise collection sorting but reject
+  // sortby=title (HTTP 400). Users can still sort the loaded list in the browser.
+  defaultCollectionSort: null,
   defaultItemSort: null,
   showKeywordsInItemCards: false,
   showKeywordsInCatalogCards: false,

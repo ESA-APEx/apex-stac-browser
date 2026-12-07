@@ -18,6 +18,11 @@
   }
 }
 
+// Same width as the ESA header and #stac-browser (_browser.scss) at every breakpoint.
+#project-navigation {
+  max-width: 1320px;
+}
+
 #apex-main-nav {
   padding: 0.5rem 0 !important;
   // Keep portal submenus above STAC Browser's sticky header (z-index 1020).

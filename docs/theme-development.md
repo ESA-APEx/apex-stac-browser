@@ -26,8 +26,10 @@ variables defined in `custom.scss`. [`apex-nav-loader.js`](../themes/project/pub
 `APEX_CONFIG.portalUrl` and copies the portal's `nav.navbar` into `#project-navigation`, which must stay outside the
 Vue mount: content injected inside it is replaced when Vue mounts. The portal's scripts and stylesheets are not
 loaded, so the loader and `_header.scss` reproduce its Bootstrap 5 submenus: they open on hover or focus at 992px
-and wider, where parent links navigate, and toggle on click below that. Its browser header is white with
-project-primary buttons. Preserve dynamic
+and wider, where parent links navigate, and toggle on click below that. The ESA header, portal navigation and
+`#stac-browser` share a 1320px maximum width; upstream 5.x would otherwise widen the browser to 100% or 75vw. The
+browser header uses the page background with project-primary buttons. `defaultCollectionSort` is `null` because
+project catalogues advertise collection sorting but reject `sortby=title` with HTTP 400. Preserve dynamic
 project colours rather than hard-coding the APEx palette. Both configurations default to light mode but allow
 `enforcedColorMode` to be overridden.
 

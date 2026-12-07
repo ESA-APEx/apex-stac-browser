@@ -317,6 +317,19 @@ async function checkPortalSubmenu(page) {
 
 async function checkProjectStyles(page, base, config) {
   await page.goto(`${base}external/openeo.dataspace.copernicus.eu/openeo/1.2`);
+  // The browser lines up with the ESA header and portal navigation containers.
+  await page.locator('#stac-browser > header').waitFor();
+  for (const width of [1280, 2600]) {
+    await page.setViewportSize({ width, height: 720 });
+    const edges = await page.evaluate(() => ['.top-header .container', '#project-navigation', '#stac-browser']
+      .map(selector => {
+        const box = document.querySelector(selector).getBoundingClientRect();
+        return [Math.round(box.left), Math.round(box.right)];
+      }));
+    assert.deepEqual(edges[2], edges[0], `browser width at ${width}px`);
+    assert.deepEqual(edges[1], edges[0], `navigation width at ${width}px`);
+  }
+  await page.setViewportSize({ width: 1280, height: 720 });
   const header = page.locator('#stac-browser > header .site');
   const headerStyles = await header.evaluate(el => ({
     background: getComputedStyle(el).backgroundColor,
@@ -326,7 +339,7 @@ async function checkProjectStyles(page, base, config) {
     button: getComputedStyle(el.querySelector('.btn-header')).backgroundColor,
     buttonColor: getComputedStyle(el.querySelector('.btn-header')).color
   }));
-  assert.equal(headerStyles.background, 'rgb(255, 255, 255)');
+  assert.equal(headerStyles.background, 'rgb(243, 247, 248)'); // --apex-background-color
   assert.equal(headerStyles.image, 'none');
   assert.equal(headerStyles.titleShadow, 'none');
   assert.ok(contrast(headerStyles.title, headerStyles.background) >= 4.5);
