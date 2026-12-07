@@ -75,7 +75,7 @@ jobs:
       - name: Build docker image
         run: |
           cd $TEMP_FOLDER
-          docker build . --tag $IMAGE_NAME
+          docker build . --tag $IMAGE_NAME --provenance=false --sbom=false
 
       - name: Tag the image
         run: |
