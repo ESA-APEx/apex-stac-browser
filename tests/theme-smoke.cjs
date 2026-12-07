@@ -118,7 +118,15 @@ async function checkTheme(browser, theme, checkout, config = {}) {
   await page.route('https://stacindex.org/**', route => route.fulfill({ json: [] }));
   await page.route('https://portal.example/**', route => route.fulfill({
     contentType: 'text/html',
-    body: '<nav class="navbar"><a class="nav-link" href="/about">Portal link</a></nav>'
+    // Mirrors the portal (Drupal "horizon") markup: Bootstrap 5 dropdowns whose
+    // script and hover CSS are not available inside STAC Browser.
+    body: '<nav class="navbar"><ul class="navbar-nav">' +
+      '<li class="nav-item"><a class="nav-link" href="/about">Portal link</a></li>' +
+      '<li class="nav-item dropdown"><a class="nav-link dropdown-toggle" href="/topics" id="dropdownMenuButton" ' +
+      'role="button" data-bs-toggle="dropdown" aria-expanded="false">Topics</a>' +
+      '<ul class="dropdown-menu" aria-labelledby="dropdownMenuButton">' +
+      '<li class="dropdown-item"><a href="/topics/sub">Portal sublink</a></li></ul></li>' +
+      '<li class="nav-item"><a class="nav-link" href="/contact">Contact</a></li></ul></nav>'
   }));
   await page.route('https://raw.githubusercontent.com/**', route => route.fulfill({
     contentType: 'text/css',
@@ -259,6 +267,7 @@ async function checkTheme(browser, theme, checkout, config = {}) {
       await page.locator('.top-header').waitFor();
       await page.locator('#project-navigation #apex-main-nav').waitFor();
       await page.getByText('Portal link', { exact: true }).waitFor();
+      await checkPortalSubmenu(page);
       if (config.catalogUrl) {
         await page.getByText('Test catalogue', { exact: true }).first().waitFor();
       }
@@ -273,6 +282,37 @@ async function checkTheme(browser, theme, checkout, config = {}) {
     await context.close();
     await new Promise(resolve => server.close(resolve));
   }
+}
+
+async function checkPortalSubmenu(page) {
+  const nav = page.locator('#project-navigation #apex-main-nav');
+  const toggle = nav.locator('.dropdown-toggle', { hasText: 'Topics' });
+  const sublink = nav.getByText('Portal sublink', { exact: true });
+  assert.equal(await toggle.getAttribute('href'), 'https://portal.example/topics');
+  assert.equal(await toggle.getAttribute('data-bs-toggle'), null);
+  assert.ok(!(await sublink.isVisible()));
+
+  // Wide screens: the submenu opens on hover, above STAC Browser's sticky header.
+  await page.setViewportSize({ width: 1280, height: 720 });
+  await toggle.hover();
+  await sublink.waitFor();
+  assert.ok(await sublink.evaluate(el => {
+    const box = el.getBoundingClientRect();
+    return el.contains(document.elementFromPoint(box.left + box.width / 2, box.top + box.height / 2));
+  }), 'portal submenu is covered');
+  await page.mouse.move(0, 700);
+  await sublink.waitFor({ state: 'hidden' });
+
+  // Narrow screens: the parent link toggles the submenu instead of navigating.
+  await page.setViewportSize({ width: 390, height: 844 });
+  const url = page.url();
+  await toggle.click();
+  await sublink.waitFor();
+  assert.equal(page.url(), url);
+  assert.equal(await toggle.getAttribute('aria-expanded'), 'true');
+  await page.keyboard.press('Escape');
+  await sublink.waitFor({ state: 'hidden' });
+  await page.setViewportSize({ width: 1280, height: 720 });
 }
 
 async function checkProjectStyles(page, base, config) {

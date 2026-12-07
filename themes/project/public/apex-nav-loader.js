@@ -253,6 +253,97 @@
 		});
 	}
 
+	// Portal themes use Bootstrap 5 dropdowns (data-bs-toggle="dropdown") whose
+	// script and hover CSS are not loaded here. Wide screens open a submenu on
+	// hover or keyboard focus (see _header.scss) and its parent link navigates;
+	// narrow screens toggle the submenu on click.
+	function enhancePortalDropdowns(nav) {
+		var items = nav.querySelectorAll('.dropdown');
+		var dropdowns = [];
+
+		for (var i = 0; i < items.length; i += 1) {
+			var toggle = items[i].querySelector('.dropdown-toggle');
+			var menu = items[i].querySelector('.dropdown-menu');
+			if (!toggle || !menu) {
+				continue;
+			}
+
+			// Portals repeat the same id on every toggle; keep them unique.
+			var toggleId = 'apex-main-nav-dropdown-' + i;
+			toggle.id = toggleId;
+			menu.setAttribute('aria-labelledby', toggleId);
+			toggle.removeAttribute('data-bs-toggle');
+			toggle.setAttribute('aria-haspopup', 'true');
+			toggle.setAttribute('aria-expanded', 'false');
+
+			dropdowns.push({ item: items[i], toggle: toggle, menu: menu });
+		}
+
+		if (!dropdowns.length) {
+			return;
+		}
+
+		function isWide() {
+			return (window.innerWidth || document.documentElement.clientWidth) >= 992;
+		}
+
+		function setOpen(dropdown, open) {
+			dropdown.item.classList.toggle('show', open);
+			dropdown.menu.classList.toggle('show', open);
+			dropdown.toggle.setAttribute('aria-expanded', String(open));
+		}
+
+		function closeAll(except) {
+			for (var k = 0; k < dropdowns.length; k += 1) {
+				if (dropdowns[k] !== except) {
+					setOpen(dropdowns[k], false);
+				}
+			}
+		}
+
+		dropdowns.forEach(function (dropdown) {
+			dropdown.toggle.addEventListener('click', function (event) {
+				if (isWide()) {
+					return;
+				}
+				event.preventDefault();
+				var open = !dropdown.menu.classList.contains('show');
+				closeAll(dropdown);
+				setOpen(dropdown, open);
+			});
+
+			dropdown.item.addEventListener('mouseenter', function () {
+				if (isWide()) {
+					dropdown.toggle.setAttribute('aria-expanded', 'true');
+				}
+			});
+
+			dropdown.item.addEventListener('mouseleave', function () {
+				if (isWide() && !dropdown.menu.classList.contains('show')) {
+					dropdown.toggle.setAttribute('aria-expanded', 'false');
+				}
+			});
+		});
+
+		document.addEventListener('click', function (event) {
+			if (!nav.contains(event.target)) {
+				closeAll();
+			}
+		});
+
+		document.addEventListener('keydown', function (event) {
+			if (event.key === 'Escape') {
+				closeAll();
+			}
+		});
+
+		window.addEventListener('resize', function () {
+			if (isWide()) {
+				closeAll();
+			}
+		});
+	}
+
 	function htmlToElement(html) {
 		if (!html) {
 			return null;
@@ -307,6 +398,7 @@
 			return false;
 		}
 		enhancePortalMobileNav(navNode);
+		enhancePortalDropdowns(navNode);
 		return true;
 	}
 

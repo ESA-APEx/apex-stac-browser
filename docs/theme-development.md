@@ -22,7 +22,12 @@ to upstream routes must not remove that selector or the upstream search, favouri
 
 The APEx theme uses a dark page and light metadata surfaces. The project theme loads CSS variables from
 `APEX_CONFIG.brandUrl` via [`apex-brand-loader.js`](../themes/project/public/apex-brand-loader.js), with fallback
-variables defined in `custom.scss`. Its browser header is white with project-primary buttons. Preserve dynamic
+variables defined in `custom.scss`. [`apex-nav-loader.js`](../themes/project/public/apex-nav-loader.js) fetches
+`APEX_CONFIG.portalUrl` and copies the portal's `nav.navbar` into `#project-navigation`, which must stay outside the
+Vue mount: content injected inside it is replaced when Vue mounts. The portal's scripts and stylesheets are not
+loaded, so the loader and `_header.scss` reproduce its Bootstrap 5 submenus: they open on hover or focus at 992px
+and wider, where parent links navigate, and toggle on click below that. Its browser header is white with
+project-primary buttons. Preserve dynamic
 project colours rather than hard-coding the APEx palette. Both configurations default to light mode but allow
 `enforcedColorMode` to be overridden.
 
